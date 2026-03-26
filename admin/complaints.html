@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Complaints - UrbanVoice</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<style>
+
+body{
+  margin:0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:#f4f7fb;
+}
+
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:220px;
+  background:#1f2d3d;
+  color:white;
+  padding:20px;
+}
+
+.sidebar h2{
+  font-size:18px;
+  margin-bottom:20px;
+}
+
+.sidebar ul{
+  list-style:none;
+  padding:0;
+}
+
+.sidebar li{
+  margin-bottom:10px;
+}
+
+.sidebar a{
+  color:white;
+  text-decoration:none;
+  padding:10px;
+  display:block;
+  border-radius:6px;
+}
+
+.sidebar a:hover{
+  background:#34495e;
+}
+
+/* MAIN */
+
+.main-content{
+  flex:1;
+  padding:30px;
+}
+
+/* TOPBAR */
+
+.topbar{
+  background:white;
+  padding:15px 25px;
+  border-radius:10px;
+  margin-bottom:20px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:#2c3e50;
+}
+
+/* SECTION */
+
+.complaints h2{
+  margin-bottom:20px;
+}
+
+/* TABLE */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+th{
+  background:#2c3e50;
+  color:white;
+  padding:12px;
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+tr:hover{
+  background:#f9fbff;
+}
+
+/* BUTTON */
+
+button{
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:#3498db;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#2980b9;
+}
+
+/* DROPDOWN */
+
+.status-dropdown{
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal.hidden{
+  display:none;
+}
+
+.modal-content{
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  width:420px;
+  max-height:70vh;
+  overflow-y:auto;
+}
+
+.modal-content h2{
+  margin-top:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<aside class="sidebar">
+<h2>UrbanVoice</h2>
+
+<ul>
+<li>
+<a id="backLink">🏠 Department Dashboard</a>
+</li>
+</ul>
+
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+<div class="logo">Complaint Management</div>
+</header>
+
+<section class="complaints">
+
+<h2>Complaints for <span id="deptName"></span> Department</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Title</th>
+<th>Description</th>
+<th>Location</th>
+<th>Department</th>
+<th>Date</th>
+<th>Count</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="complaintTable"></tbody>
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- Description Modal -->
+
+<div id="descModal" class="modal hidden">
+
+<div class="modal-content">
+
+<h2>Complaint Descriptions</h2>
+
+<ul id="descList"></ul>
+
+<br>
+
+<button onclick="closeModal()">Close</button>
+
+</div>
+
+</div>
+
+<script>
+
+const dept = localStorage.getItem("department") || "General";
+
+document.getElementById("deptName").innerText = dept;
+
+document.getElementById("backLink").href = `dashboard_${dept.toLowerCase()}.html`;
+
+const table = document.getElementById("complaintTable");
+
+let deptComplaints = [];
+
+async function loadComplaints(){
+
+try{
+
+const res = await fetch("http://localhost:5000/api/complaints");
+
+const data = await res.json();
+
+deptComplaints = data.filter(c => c.department === dept);
+
+if(deptComplaints.length === 0){
+
+table.innerHTML = `<tr><td colspan="7">No complaints found.</td></tr>`;
+
+return;
+
+}
+
+table.innerHTML="";
+
+deptComplaints.forEach((c,index)=>{
+
+const row = `<tr>
+
+<td>${c.title}</td>
+
+<td><button onclick="viewDescriptions(${index})">View</button></td>
+
+<td>${c.location}</td>
+
+<td>${c.department}</td>
+
+<td>${new Date(c.date).toLocaleString()}</td>
+
+<td>${c.count || 1}</td>
+
+<td>
+
+<select class="status-dropdown" onchange="updateStatus('${c._id}', this.value)">
+
+<option value="Registered" ${c.status==="Registered"?"selected":""}>Registered</option>
+
+<option value="Analysis" ${c.status==="Analysis"?"selected":""}>Analysis</option>
+
+<option value="Worker Sent" ${c.status==="Worker Sent"?"selected":""}>Worker Sent</option>
+
+<option value="Work Started" ${c.status==="Work Started"?"selected":""}>Work Started</option>
+
+<option value="In Progress" ${c.status==="In Progress"?"selected":""}>In Progress</option>
+
+<option value="Completed" ${c.status==="Completed"?"selected":""}>Completed</option>
+
+</select>
+
+</td>
+
+</tr>`;
+
+table.innerHTML += row;
+
+});
+
+}
+
+catch(err){
+
+table.innerHTML=`<tr><td colspan="7">Error loading complaints</td></tr>`;
+
+}
+
+}
+
+async function updateStatus(id,newStatus){
+
+try{
+
+const res = await fetch(`http://localhost:5000/api/complaints/${id}/status`,{
+
+method:"PATCH",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({status:newStatus})
+
+});
+
+if(res.ok){
+
+alert("Status updated successfully");
+
+location.reload();
+
+}
+
+else{
+
+alert("Unable to update status");
+
+}
+
+}
+
+catch{
+
+alert("Server connection failed");
+
+}
+
+}
+
+function viewDescriptions(index){
+
+const issue = deptComplaints[index];
+
+const list = document.getElementById("descList");
+
+list.innerHTML="";
+
+if(issue.descriptions){
+
+issue.descriptions.forEach((d,i)=>{
+
+const li=document.createElement("li");
+
+li.innerText=`#${i+1}: ${d}`;
+
+list.appendChild(li);
+
+});
+
+}
+
+document.getElementById("descModal").classList.remove("hidden");
+
+}
+
+function closeModal(){
+
+document.getElementById("descModal").classList.add("hidden");
+
+}
+
+loadComplaints();
+
+</script>
+
+</body>
+</html>

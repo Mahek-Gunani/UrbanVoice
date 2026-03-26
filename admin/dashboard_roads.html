@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roads Department - UrbanVoice</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Roads Department</h2>
+      <ul>
+        <li><a href="dashboard.html" style="color:white;text-decoration:none;">← Back to Admin Dashboard</a></li>
+    
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="logo">UrbanVoice - <span id="deptName"></span> Dept</div>
+        <div class="right">
+          <select>
+            <option>English</option>
+            <option>हिन्दी</option>
+            <option>मराठी</option>
+          </select>
+          <div class="profile">
+            <span>Admin</span>
+            <button onclick="toggleMenu()">▼</button>
+            <div id="menu" class="dropdown hidden">
+              <a href="#">Change Password</a>
+              <a href="../index.html">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cards -->
+      <section class="cards">
+        <a href="#" class="card" onclick="showAlertForm()">
+          <div class="icon">📢</div>
+          <p>Post Announcement</p>
+        </a>
+        <a href="#" class="card" onclick="showEventForm()">
+          <div class="icon">🎉</div>
+          <p>Manage Events</p>
+        </a>
+        <a href="complaints.html" class="card">
+          <div class="icon">📋</div>
+          <p>View Complaints</p>
+        </a>
+        <a href="solved.html" class="card">
+          <div class="icon">✅</div>
+          <p>Solved Complaints</p>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <!-- Announcement Modal -->
+  <div id="alertForm" class="modal hidden">
+    <div class="modal-content">
+      <h2>Post New Announcement</h2>
+      <input type="text" id="alertTitle" placeholder="Title" required />
+      <textarea id="alertMessage" placeholder="Message" required></textarea>
+      <select id="alertCategory">
+        <option>Roads</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>General</option>
+      </select>
+      <button onclick="saveAnnouncement()">Post</button>
+      <button onclick="closeAlertForm()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div id="eventForm" class="modal hidden">
+    <div class="modal-content">
+      <h2>Post New Event</h2>
+      <input type="text" id="eventTitle" placeholder="Event Title" required />
+      <textarea id="eventDescription" placeholder="Event Description" required></textarea>
+      <input type="date" id="eventDate" required />
+      <select id="eventCategory">
+        <option>Roads</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>General</option>
+      </select>
+      <button onclick="saveEvent()">Post Event</button>
+      <button onclick="closeEventForm()">Cancel</button>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script>
+    localStorage.setItem("department", "Roads");
+    const dept = localStorage.getItem("department");
+    document.getElementById("deptName").textContent = dept;
+  </script>
+</body>
+</html>

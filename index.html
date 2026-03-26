@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanVoice - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-card">
+    <div class="header-section">
+      <h1>UrbanVoice</h1>
+      <p class="subtitle">Speak Up & Stay Informed</p>
+    </div>
+
+    <div id="roleSelection" class="form-container">
+      <p style="margin-bottom: 20px; color: #7f8c8d; font-size: 14px;">Please select your access level</p>
+      <button class="btn-primary" onclick="showUserLogin()">Citizen Login</button>
+      <button class="btn-secondary" onclick="showAdminLogin()">Admin Login</button>
+    </div>
+
+    <form id="userLogin" class="hidden" onsubmit="handleUserLogin(event)">
+      <h2>Citizen Login</h2>
+      <div class="form-group">
+        <input type="text" id="loginPhone" placeholder="Username / Name" required>
+      </div>
+      <div class="form-group">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn-success">Login</button>
+      <p class="footer-text">New User? <a href="#" onclick="showRegister()">Create Account</a></p>
+      <span class="back-nav" onclick="goBack()">← Back to Selection</span>
+    </form>
+
+    <form id="userRegister" class="hidden" onsubmit="handleRegister(event)">
+      <h2>Create Account</h2>
+      <div class="form-group">
+        <input type="text" id="regName" placeholder="Full Name" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="regPhone" placeholder="Phone Number" required>
+      </div>
+      <div class="form-group">
+        <input type="password" id="regPassword" placeholder="Set Password" required>
+      </div>
+      <button type="submit" class="btn-success">Register</button>
+      <p class="footer-text">Already have an account? <a href="#" onclick="showUserLogin()">Login</a></p>
+      <span class="back-nav" onclick="goBack()">← Back</span>
+    </form>
+
+    <form id="adminLogin" class="hidden" onsubmit="handleAdminLogin(event)">
+      <h2>Admin Login</h2>
+      <p style="text-align: center; font-size: 12px; color: #e74c3c; margin-bottom: 10px;">Authorized Personnel Only</p>
+      <div class="form-group">
+        <input type="password" id="adminPassword" placeholder="Enter Admin Password" required>
+      </div>
+      <button type="submit" class="btn-dark">Sign In</button>
+      <span class="back-nav" onclick="goBack()">← Back to Selection</span>
+    </form>
+  </div>
+
+  <script>
+    function showUserLogin() { hideAll(); document.getElementById("userLogin").classList.remove("hidden"); }
+    function showAdminLogin() { hideAll(); document.getElementById("adminLogin").classList.remove("hidden"); }
+    function showRegister() { hideAll(); document.getElementById("userRegister").classList.remove("hidden"); }
+    function goBack() { hideAll(); document.getElementById("roleSelection").classList.remove("hidden"); }
+
+    function hideAll() {
+      document.getElementById("roleSelection").classList.add("hidden");
+      document.getElementById("userLogin").classList.add("hidden");
+      document.getElementById("userRegister").classList.add("hidden");
+      document.getElementById("adminLogin").classList.add("hidden");
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      try {
+        const res = await fetch("http://localhost:5000/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, phone, password }),
+        });
+        const data = await res.json();
+        if (res.ok) { alert("✅ Registration successful!"); showUserLogin(); } 
+        else { alert("⚠️ " + (data.message || "Registration failed.")); }
+      } catch (err) { alert("❌ Server not reachable."); }
+    }
+
+    async function handleUserLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById("loginPhone").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      try {
+        const res = await fetch("http://localhost:5000/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, password }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem("username", data.user.name);
+          localStorage.setItem("userRole", "citizen");
+          window.location.href = "citizen/citizen_dashboard.html";
+        } else { alert("⚠️ " + (data.message || "Login failed.")); }
+      } catch (err) { alert("❌ Server not reachable."); }
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      if (document.getElementById("adminPassword").value.trim() === "admin@123") {
+        localStorage.setItem("userRole", "admin");
+        window.location.href = "admin/dashboard.html";
+      } else { alert("❌ Incorrect Admin Password!"); }
+    }
+  </script>
+</body>
+</html>

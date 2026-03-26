@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Solved Issues - UrbanVoice</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #2c3e50;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Back to Department</h2>
+      <ul>
+        <li><a id="backLink" style="color:white;text-decoration:none;">🏠 Dashboard</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="logo">UrbanVoice - Solved Issues</div>
+      </header>
+
+      <section class="complaints">
+        <h2>Solved Issues for <span id="deptName"></span> Department</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Description(s)</th>
+              <th>Location</th>
+              <th>Department</th>
+              <th>Resolved On</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody id="solvedTable"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+  async function loadSolved() {
+    const table = document.getElementById("solvedTable");
+    const dept = localStorage.getItem("department") || "General";
+    document.getElementById("backLink").href = `dashboard_${dept.toLowerCase()}.html`;
+
+    table.innerHTML = `<tr><td colspan="6" style="text-align:center;">⏳ Loading solved complaints...</td></tr>`;
+
+    try {
+      const res = await fetch("http://localhost:5000/api/solved");
+      const data = await res.json();
+
+      if (!res.ok || data.length === 0) {
+        table.innerHTML = `<tr><td colspan="6" style="text-align:center;">No solved complaints found.</td></tr>`;
+        return;
+      }
+
+      // ✅ Filter by department
+      const deptSolved = data.filter(c => c.department === dept);
+
+      if (deptSolved.length === 0) {
+        table.innerHTML = `<tr><td colspan="6" style="text-align:center;">No solved complaints for ${dept} department.</td></tr>`;
+        return;
+      }
+
+      table.innerHTML = "";
+      deptSolved.reverse().forEach(c => {
+        const descriptions = Array.isArray(c.descriptions)
+          ? c.descriptions.join("<br>")
+          : c.descriptions || "No description";
+
+        const resolvedDate = c.resolvedDate
+          ? new Date(c.resolvedDate).toLocaleString()
+          : "Unknown";
+
+        const row = `
+          <tr>
+            <td>${c.title}</td>
+            <td>${descriptions}</td>
+            <td>${c.location}</td>
+            <td>${c.department}</td>
+            <td>${resolvedDate}</td>
+            <td>${c.count || 1}</td>
+          </tr>
+        `;
+        table.innerHTML += row;
+      });
+    } catch (err) {
+      console.error("Error loading solved complaints:", err);
+      table.innerHTML = `<tr><td colspan="6" style="text-align:center;color:red;">❌ Unable to connect to server.</td></tr>`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadSolved);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f9fc;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Layout */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100vw;   /* full screen */
+}
+
+.sidebar {
+  width: 240px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  height: 100vh;   /* full height */
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.topbar .logo {
+  font-weight: bold;
+  font-size: 20px;
+  color: #2c3e50;
+}
+
+.topbar .right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.notifications {
+  position: relative;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.profile {
+  position: relative;
+}
+
+.profile button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.dropdown a {
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown a:hover {
+  background: #f1f1f1;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Cards Section */
+.cards {
+  flex: 1;   /* fill remaining space */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 40px;
+  overflow-y: auto; /* scroll if content overflows */
+  background: #f8f9fc;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;   /* stack icon + text */
+  align-items: center;      /* center horizontally */
+  justify-content: center;  /* center vertically */
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 150px; /* keep all cards same height */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.card .icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+}
+
+.modal.hidden { display: none; }
+
+textarea {
+  width: 100%;
+  height: 80px;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.report-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.report-form input,
+.report-form textarea,
+.report-form select,
+.report-form button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.report-form button {
+  background: maroon;
+  color: white;
+  cursor: pointer;
+}
+
+.report-form button:hover {
+  background: #a00000;
+}
+
+.complaints {
+  padding: 20px;
+}
+
+.complaints table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.complaints th, .complaints td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  text-align: left;
+}
+
+.complaints th {
+  background: #2c3e50;
+  color: white;
+}
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  max-height: 70%;
+  overflow-y: auto;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content ul {
+  padding: 0;
+  margin: 15px 0;
+}
+
+.modal-content li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+/* Summary widget */
+.summary-widget { position: relative; display:inline-block; margin-left:12px; }
+.summary-toggle {
+  background: none; border: 1px solid #ddd; padding:6px 10px; border-radius:8px;
+  cursor:pointer; font-weight:600; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.summary-panel {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  padding: 12px;
+  z-index: 3000;
+}
+.summary-panel.hidden { display: none; }
+.summary-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.small-btn { background:#f1f1f1; border: none; padding:6px 8px; border-radius:8px; cursor:pointer; font-size:12px; }
+.summary-content { max-height:240px; overflow:auto; font-size:14px; color:#333; line-height:1.4; }
+.summary-footer { margin-top:8px; text-align:right; }
+.muted { color:#777; font-size:13px; }
+.summary-stat { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f2f2f2; }
+.summary-top { font-weight:700; margin-bottom:6px; }

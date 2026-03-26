@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - UrbanVoice</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    /* Password Modal Styles */
+    .password-modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4000;
+    }
+    .password-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .password-box h2 {
+      margin-bottom: 12px;
+      color: #2c3e50;
+    }
+    .password-box input {
+      width: 85%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 15px;
+    }
+    .password-box button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .password-box .confirm {
+      background: #2c3e50;
+      color: white;
+    }
+    .password-box .confirm:hover {
+      background: #1b2838;
+    }
+    .password-box .cancel {
+      background: #ccc;
+    }
+    .password-box .cancel:hover {
+      background: #b5b5b5;
+    }
+    #errorMsg {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+      display: none;
+    }
+    .hidden { display: none; }
+
+    /* Logout Button */
+    .logout-btn {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 15px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+    .logout-btn:hover {
+      background: #a00000;
+    }
+    .topbar .right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo">UrbanVoice - Admin Panel</div>
+        <div class="right">
+         
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <!-- Department Cards -->
+      <section class="cards">
+        <div class="card" onclick="openPasswordModal('Water')">
+          <div class="icon">💧</div>
+          <p>Water Department</p>
+        </div>
+        <div class="card" onclick="openPasswordModal('Roads')">
+          <div class="icon">🛣️</div>
+          <p>Roads Department</p>
+        </div>
+        <div class="card" onclick="openPasswordModal('Electricity')">
+          <div class="icon">⚡</div>
+          <p>Electricity Department</p>
+        </div>
+        <div class="card" onclick="openPasswordModal('General')">
+          <div class="icon">🏛️</div>
+          <p>General Department</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Password Modal -->
+  <div id="passwordModal" class="password-modal hidden">
+    <div class="password-box">
+      <h2 id="modalDeptTitle">Enter Password</h2>
+      <input type="password" id="deptPassword" placeholder="Enter department password" />
+      <div>
+        <button class="confirm" onclick="verifyPassword()">Access</button>
+        <button class="cancel" onclick="closePasswordModal()">Cancel</button>
+      </div>
+      <div id="errorMsg">Incorrect password. Try again.</div>
+    </div>
+  </div>
+
+  <script>
+    // Passwords for each department
+    const passwords = {
+      Water: "water123",
+      Roads: "roads123",
+      Electricity: "electric123",
+      General: "general123"
+    };
+
+    let selectedDept = null;
+
+    // Ensure modal is hidden on load
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("passwordModal").classList.add("hidden");
+    });
+
+    // Open password modal when clicking a department card
+    function openPasswordModal(dept) {
+      selectedDept = dept;
+      document.getElementById("modalDeptTitle").innerText = `Enter Password for ${dept} Department`;
+      document.getElementById("passwordModal").classList.remove("hidden");
+      document.getElementById("deptPassword").value = "";
+      document.getElementById("errorMsg").style.display = "none";
+      document.getElementById("deptPassword").focus();
+    }
+
+    // Verify password and redirect
+    function verifyPassword() {
+      const entered = document.getElementById("deptPassword").value.trim();
+      if (entered === passwords[selectedDept]) {
+        localStorage.setItem("department", selectedDept);
+        closePasswordModal();
+        window.location.href = `dashboard_${selectedDept.toLowerCase()}.html`;
+      } else {
+        document.getElementById("errorMsg").style.display = "block";
+      }
+    }
+
+    // Close modal
+    function closePasswordModal() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.clear();
+      alert("You have been logged out successfully.");
+      window.location.href = "../index.html";
+    }
+  </script>
+</body>
+</html>
