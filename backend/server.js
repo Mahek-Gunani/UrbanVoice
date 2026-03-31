@@ -5,7 +5,9 @@ import bodyParser from "body-parser";
 import axios from "axios";
 
 const app = express();
-
+app.use(cors({
+  origin: "https://mahek-gunani.github.io" // Replace with your GitHub username
+}));
 
 app.use(bodyParser.json());
 app.use(express.json());
@@ -397,7 +399,4 @@ app.patch("/api/notifications/read", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-const cors = require('cors');
-app.use(cors({
-  origin: "https://mahek-gunani.github.io" // Replace with your GitHub username
-}));
+
