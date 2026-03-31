@@ -5,7 +5,7 @@ import bodyParser from "body-parser";
 import axios from "axios";
 
 const app = express();
-app.use(cors());
+
 
 app.use(bodyParser.json());
 app.use(express.json());
@@ -263,9 +263,8 @@ app.get("/api/solved", async (req, res) => {
 app.get("/", (req, res) => res.send("UrbanVoice Backend Running ✅"));
 
 /* ---------- START SERVER ---------- */
-const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 
 /* =====================
@@ -398,3 +397,7 @@ app.patch("/api/notifications/read", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+const cors = require('cors');
+app.use(cors({
+  origin: "https://mahek-gunani.github.io" // Replace with your GitHub username
+}));
