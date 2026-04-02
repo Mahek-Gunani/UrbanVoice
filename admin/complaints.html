@@ -250,7 +250,7 @@ async function loadComplaints(){
 
 try{
 
-const res = await fetch("http://localhost:5000/api/complaints");
+const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/complaints");
 
 const data = await res.json();
 
@@ -322,7 +322,7 @@ async function updateStatus(id,newStatus){
 
 try{
 
-const res = await fetch(`http://localhost:5000/api/complaints/${id}/status`,{
+const res = await fetch(`https://urbanvoice-5qvw.onrender.com/api/complaints/${id}/status`,{
 
 method:"PATCH",
 

@@ -64,7 +64,7 @@
     table.innerHTML = `<tr><td colspan="6" style="text-align:center;">⏳ Loading solved complaints...</td></tr>`;
 
     try {
-      const res = await fetch("http://localhost:5000/api/solved");
+      const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/solved");
       const data = await res.json();
 
       if (!res.ok || data.length === 0) {

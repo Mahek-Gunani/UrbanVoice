@@ -230,7 +230,7 @@ async function trackComplaint() {
   resultDiv.innerHTML = "<p style='color:#7f8c8d;'>⏳ Fetching details...</p>";
 
   try {
-    const res = await fetch(`http://localhost:5000/api/complaints/track?title=${encodeURIComponent(title)}&location=${encodeURIComponent(location)}`);
+    const res = await fetch(`https://urbanvoice-5qvw.onrender.com/api/complaints/track?title=${encodeURIComponent(title)}&location=${encodeURIComponent(location)}`);
     const data = await res.json();
 
     if (!res.ok) {

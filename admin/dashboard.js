@@ -30,7 +30,7 @@ async function saveAnnouncement() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/announcements", {
+    const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/announcements", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -75,7 +75,7 @@ async function saveEvent() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/events", {
+    const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/events", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

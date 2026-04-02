@@ -65,7 +65,7 @@ function getLocalNotifications() {
 // Fetch backend notifications
 async function getBackendNotifications() {
   try {
-    const res = await fetch("http://localhost:5000/api/notifications");
+    const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/notifications");
     const notifications = await res.json();
     return notifications.map(n => ({
       type: "Notification",
@@ -124,7 +124,7 @@ async function openNotifications() {
 
   if (!notifDropdown.classList.contains("hidden")) {
     // Mark backend notifications as read
-    await fetch("http://localhost:5000/api/notifications/read", { method: "PATCH" });
+    await fetch("https://urbanvoice-5qvw.onrender.com/api/notifications/read", { method: "PATCH" });
 
     // Update last seen for local notifications
     let allLocal = getLocalNotifications();

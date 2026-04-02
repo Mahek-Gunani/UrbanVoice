@@ -78,7 +78,7 @@
       const phone = document.getElementById("regPhone").value.trim();
       const password = document.getElementById("regPassword").value.trim();
       try {
-        const res = await fetch("http://localhost:5000/api/register", {
+        const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, phone, password }),
@@ -94,7 +94,7 @@
       const name = document.getElementById("loginPhone").value.trim();
       const password = document.getElementById("loginPassword").value.trim();
       try {
-        const res = await fetch("http://localhost:5000/api/login", {
+        const res = await fetch("https://urbanvoice-5qvw.onrender.com/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, password }),
